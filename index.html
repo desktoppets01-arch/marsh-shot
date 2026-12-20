@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marsh Shot - TV</title>
+<meta name="description" content="Marsh Shot: an original duck shooting game for the TV. Open this page on the TV, then aim your phone's camera at the screen to shoot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
+  body{display:flex;align-items:center;justify-content:center}
+  canvas{display:block}
+  #hint{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);color:#e8dccf;font:18px/1.3 system-ui,sans-serif;background:rgba(0,0,0,.55);padding:6px 14px;border-radius:20px;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="tv"></canvas>
+<div id="hint">Press OK on the remote for sound and full screen</div>
+<script src="js/vendor/peerjs.min.js"></script>
+<script src="js/vendor/mqtt.min.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/aim.js"></script>
+<script src="js/art.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/net.js"></script>
+<script src="js/tv.js"></script>
+</body>
+</html>

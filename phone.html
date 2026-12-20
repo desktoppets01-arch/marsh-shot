@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1d2550">
+<title>Marsh Shot - Phone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+  :root{--ink:#fff4e2;--gold:#ffd45a;--sky:#1d2550;--rose:#b4587a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0b0a12;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#1d2550 0%,#4a3f78 38%,#b4587a 70%,#f08a5d 100%);text-align:center}
+  h1{font:400 52px/1 "Lilita One",system-ui,sans-serif;margin:0;color:#ffd88a;text-shadow:0 3px 0 #3a1a10}
+  #start p{margin:0;max-width:30em}
+  label{font-weight:800;letter-spacing:.02em}
+  #code{width:7.2em;font:400 44px/1 "Lilita One",system-ui,sans-serif;text-align:center;letter-spacing:.18em;text-transform:uppercase;padding:10px 8px;border-radius:14px;border:3px solid #ffd88a;background:#1a1028;color:#7dff9a}
+  #code:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  button{font:800 20px/1 Nunito,system-ui,sans-serif;border:0;border-radius:999px;padding:16px 30px;min-height:52px;cursor:pointer}
+  #go{background:var(--gold);color:#2a140a;box-shadow:0 4px 0 #8a5a10}
+  #go:active{transform:translateY(2px);box-shadow:0 2px 0 #8a5a10}
+  .tips{font-size:15px;opacity:.92}
+  #err{color:#ffe0d8;background:rgba(80,10,10,.5);border-radius:12px;padding:10px 14px;display:none;max-width:30em}
+  #game{position:fixed;inset:0;display:none}
+  video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+  #ov{position:absolute;inset:0;width:100%;height:100%}
+  #bar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:14px;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 8px calc(14px + env(safe-area-inset-left));
+    background:linear-gradient(180deg,rgba(10,6,20,.75),rgba(10,6,20,0));font:400 22px/1 "Lilita One",system-ui,sans-serif;pointer-events:none}
+  #bar .s{display:flex;align-items:center;gap:8px}
+  .dot{width:11px;height:11px;border-radius:50%;background:#ff6a5a;display:inline-block}
+  #shells span{display:inline-block;width:12px;height:26px;border-radius:3px;margin-right:4px;background:linear-gradient(90deg,#8f1d1d,#e0443a 45%,#6a1010);box-shadow:inset 0 -7px 0 #d8b25a}
+  #shells span.off{background:#3a2a2a;box-shadow:inset 0 -7px 0 #4a4030}
+  #msg{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));text-align:center;font:800 17px/1.3 Nunito,system-ui,sans-serif;text-shadow:0 1px 3px #000;pointer-events:none;padding:0 20px}
+  #menu{position:absolute;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(20,12,30,.6);color:var(--ink);font-size:15px;padding:10px 16px;min-height:44px}
+  #rot{position:absolute;inset:auto 0 30% 0;text-align:center;font-weight:800;text-shadow:0 1px 3px #000;pointer-events:none;display:none}
+  @media (orientation:portrait){#rot{display:block}}
+</style>
+</head>
+<body>
+<section id="start">
+  <h1>Marsh Shot</h1>
+  <p>Your phone is the gun. Point the camera at the TV and tap to shoot the ducks.</p>
+  <label for="code">TV code</label>
+  <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-label="Four letter code shown on the TV">
+  <button id="go">Start camera</button>
+  <div id="err" role="alert"></div>
+  <p class="tips">Hold your phone sideways. Stand 2 to 4 metres from the TV in a normally lit room, and keep the four corner squares on the TV in view.</p>
+</section>
+<section id="game">
+  <video id="vid" playsinline muted autoplay></video>
+  <canvas id="ov"></canvas>
+  <div id="bar">
+    <div class="s"><span class="dot" id="dot"></span><span id="round">Round 1</span></div>
+    <div class="s" id="shells"><span></span><span></span><span></span></div>
+    <div class="s" id="score">0</div>
+  </div>
+  <div id="rot">Turn your phone sideways for a better view</div>
+  <div id="msg">Point your phone at the TV</div>
+  <button id="menu">Code</button>
+</section>
+<script src="js/vendor/peerjs.min.js"></script>
+<script src="js/vendor/mqtt.min.js"></script>
+<script src="js/aim.js"></script>
+<script src="js/art.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/net.js"></script>
+<script src="js/phone.js"></script>
+</body>
+</html>
